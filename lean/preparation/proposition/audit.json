@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to one, the predecessor is zero and Nat.nth Nat.Prime selects the first prime, two.",
+      "clause": "prime-index",
+      "conclusion": "The natural prime is used as an exponent and its integer cast is the same prime used as a scalar.",
+      "definitions": "Nat.nth indexes the increasing list of primes from zero, so n minus one implements the source’s one-based index.",
+      "dependencies": "Mathlib supplies Nat.Prime and Nat.nth. The definition depends on the index alone.",
+      "hypotheses": "The predecessor is taken under the positive-index guard from the surrounding coefficient equation.",
+      "nonvacuity": "Index one satisfies the guard and instantiates the prime lookup at the first entry of the sequence.",
+      "quantifiers": "The reference to the nth prime is used at each natural index n with 1 ≤ n in the defining equation.",
+      "scope_and_credit": "This definition expands the prime(n) notation used in the A393866 cross-link and the A393867 example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, the left coefficient has degree one and the right coefficient has degree zero.",
+      "clause": "normalized-coefficient-equation",
+      "conclusion": "Extracting degree n from the product F raised to p_n times (1 minus p_n x) gives the displayed equality by transferring its second term.",
+      "definitions": "constantCoeff expresses F(0), coeff accesses the stated degrees, and both coefficient accesses use the same p_nth power of F.",
+      "dependencies": "The condition uses integer power-series coefficient extraction and a393867Prime from the preceding definition.",
+      "hypotheses": "F has integer coefficients and constant coefficient one. The positive-index guard applies to each equation.",
+      "nonvacuity": "The archived example exhibits the prefix 1, 1, 2, 10 of F. The target requires a witness satisfying the entire family.",
+      "quantifiers": "The predicate takes an arbitrary integer power series F and imposes the equation at every positive natural index.",
+      "scope_and_credit": "This is the A393866 generating-series condition quoted by Hanna in the A393867 NAME link and Example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the term is the constant coefficient of F prime over F. The archived data begins with a(1) equal to one.",
+      "clause": "logarithmic-derivative-term",
+      "conclusion": "Taking coeff (n - 1) of the derivative times the inverse returns the integer sequence value a(n).",
+      "definitions": "The formal derivative is multiplied by invOfUnit F 1, using the unit one for the constant coefficient of F.",
+      "dependencies": "The target uses Mathlib’s PowerSeries.derivative, invOfUnit and coeff. The fixed upstream definitions use the same operations.",
+      "hypotheses": "The generating-series predicate gives constantCoeff F = 1, so the chosen unit inverse represents formal division by F.",
+      "nonvacuity": "The normalization gives an inverse in the integer series ring for the witnessed F, so the sequence value is defined at every index in scope.",
+      "quantifiers": "The term definition is used on series meeting the normalization and for every n in the positive-index domain.",
+      "scope_and_credit": "The A393867 NAME gives the logarithmic derivative of A393866. Its offset and PARI example give the one-degree shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is fixed by normalization even though the family of prime-index equations starts at index one.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The first conjunct establishes the unique normalized integer series needed to interpret all the terms of A393867.",
+      "definitions": "The existence-and-uniqueness quantifier ranges over the complete series predicate, including normalization and the full family of equations.",
+      "dependencies": "The target predicate refers to a393867IsGeneratingSeries. The citation proof supplies generating_equation and generating_unique.",
+      "hypotheses": "The first conjunct requires the witness outright. Its defining property is the condition stated for F in the frozen assumptions.",
+      "nonvacuity": "The explicit witness requirement rules out vacuous parity over an empty class of admissible generating series.",
+      "quantifiers": "There is one witness among all integer power series, and every series satisfying the predicate equals that witness.",
+      "scope_and_credit": "The source specifies the generating series. The frozen manuscript explicitly makes its existence and uniqueness a Lean proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal statement includes n equal to one and its degree-zero coefficient, in agreement with the offset of A393867.",
+      "clause": "all-terms-odd",
+      "conclusion": "The positive statement asks for oddness of each A393867 term. The conclusion includes all indices beyond the finite OEIS list.",
+      "definitions": "Odd is the integer parity predicate applied to the previously defined integer term of the logarithmic derivative sequence.",
+      "dependencies": "The parity clause uses a393867Term and a393867IsGeneratingSeries. The citation proof applies the fixed theorem a393867_odd.",
+      "hypotheses": "The only premises in the parity clause are the generating-series predicate and the lower bound one on the sequence index.",
+      "nonvacuity": "The first conjunct gives an admissible F. Index one and all later positive natural numbers instantiate the other quantifier.",
+      "quantifiers": "The conclusion ranges over every admissible F and every natural n with 1 ≤ n, representing precisely the positive integers.",
+      "scope_and_credit": "This is Hanna’s second A393867 comment verbatim in scope. The first comment has a separate prime-divisibility conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "715dc4458018a6eb70c8051e4f3e243adfb391a3401cfb159bcb7750664d4ecc",
+  "repository": "lean4human/L4H-20261210-100841-2E6A-HannaA393867AllTermsOdd",
+  "reviewer_operation": "site-review-fnE2wjtP-P8pYdGFE1R3y5g_DOqSj5o1gEMVdC85KEs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry’s NAME, OFFSET, EXAMPLE, program and second comment were read together. The two translations and the frozen README give the same one-based prime index, normalized integer-series coefficient equations, logarithmic-derivative coefficient of degree n minus one and universal oddness from index one. The target makes existence and uniqueness explicit as the frozen manuscript states. The independent divisibility comment and the printed degree-n formula of A393866 are recorded at their own locations.",
+  "source_digest": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e",
+  "target_id": "proposition"
+}

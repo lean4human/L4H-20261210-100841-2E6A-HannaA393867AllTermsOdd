@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime, with $p_1=2$.",
+      "id": "prime-index",
+      "lean_fragment": "Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(x)\\in\\mathbb{Z}[[x]]$ be the unique series with $F(0)=1$ that satisfies\n$$\n[x^n]\\,F(x)^{p_n}=p_n[x^{n-1}]\\,F(x)^{p_n}\\qquad(n\\ge 1).\n$$",
+      "id": "normalized-coefficient-equation",
+      "lean_fragment": "def a393867IsGeneratingSeries (F : PowerSeries ℤ) : Prop :=\n  constantCoeff F = 1 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      coeff n (F ^ a393867Prime n) =\n        (a393867Prime n : ℤ) * coeff (n - 1) (F ^ a393867Prime n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[x^k]$ extracts the coefficient of $x^k$. For each $n\\ge 1$, set\n$$\na(n)=[x^{n-1}]\\frac{F'(x)}{F(x)}.\n$$\nThe constant term $F(0)=1$ makes the formal quotient well defined.",
+      "id": "logarithmic-derivative-term",
+      "lean_fragment": "noncomputable def a393867Term (F : PowerSeries ℤ) (n : ℕ) : ℤ :=\n  coeff (n - 1) (PowerSeries.derivative (R := ℤ) F * invOfUnit F 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also records existence and uniqueness of $F$.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "(∃! F : PowerSeries ℤ, a393867IsGeneratingSeries F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)$ odd for every integer $n\\ge 1$?",
+      "id": "all-terms-odd",
+      "lean_fragment": "∀ (F : PowerSeries ℤ), a393867IsGeneratingSeries F →\n      ∀ n : ℕ, 1 ≤ n → Odd (a393867Term F n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d199124f67dfc70a66e7e0226c6fc82b465d4af6",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes the normalized integer generating series, requires its existence and uniqueness, and states oddness for every term beginning with index one.",
+      "credit": "Paul D. Hanna posed the conjecture in the second comment of OEIS A393867, entered 29 March 2026. The fixed TrureTuring theorem a393867_odd supplies the universal oddness proof.",
+      "motivation": "The coefficients of the logarithmic derivative of the A393866 generating series form A393867. Knowing the parity of every term determines the full logarithmic derivative over the field with two elements.",
+      "statement": "Is $a(n)$ odd for every integer $n\\ge 1$?",
+      "title": "Hanna’s conjecture that every term of OEIS A393867 is odd"
+    },
+    "zh": {
+      "contribution": "目标刻画归一化的整系数生成级数，要求证明它存在且唯一，并断言从第 1 项起每一项均为奇数。",
+      "credit": "Paul D. Hanna 在 2026 年 3 月 29 日署日期的 OEIS A393867 条目第二条评论中提出猜想。TrureTuring 固定版本的 a393867_odd 给出全称证明。",
+      "motivation": "A393866 的生成级数经形式对数求导得到 A393867 的各项。逐项确定奇偶性即可确定整个对数导数在二元域上的约化。",
+      "statement": "对每个整数 $n\\ge 1$，$a(n)$ 都是奇数吗？",
+      "title": "Hanna 的 OEIS A393867 全项奇性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100841-2E6A-HannaA393867AllTermsOdd",
+  "review_scope": {
+    "boundary_cases": "At the first term the prime is two, the coefficient equation compares degrees one and zero, and the logarithmic-derivative coefficient has degree zero.",
+    "correspondence": {
+      "conclusion": "Every integer term of A393867 is odd. The target additionally requires existence and uniqueness of the generating series described in the assumptions.",
+      "correspondence": "The source’s coefficient of the product with 1 minus p_n x yields the Lean coefficient equality. The source’s x times the logarithmic derivative in the example program fixes the n minus one degree.",
+      "definitions": "The nth prime is one-based. The normalized integer power series is defined by the prime-power coefficient equations. Its logarithmic derivative gives the term at degree n minus one.",
+      "hypotheses": "The generating series has constant coefficient one and obeys the coefficient equation at all positive indices. The term assertion applies to the same positive-index domain.",
+      "reviewer": "site-review-fnE2wjtP-P8pYdGFE1R3y5g_DOqSj5o1gEMVdC85KEs",
+      "scope": "The frozen proposition follows the second A393867 comment. The first A393867 comment and the degree-n formula printed in A393866 have their own source coordinates.",
+      "source_statement": "The second comment of OEIS A393867 reads “Conjecture: all terms are odd.” The offset starts the sequence at one."
+    },
+    "dependencies": "The target uses Mathlib integer power series, formal derivative, the unit inverse and integer oddness. The fixed TrureTuring declarations furnish the separate citation proof.",
+    "domains": "The series and sequence terms have integer coefficients. The Lean natural numbers with lower bound one represent the positive integer indices in the source.",
+    "nonvacuity": "Existence and uniqueness are a separate conjunct of the target. The witness gives a normalized unit series and the oddness assertion applies to every positive index.",
+    "preparer": "site-publication-d199124f67dfc70a66e7e0226c6fc82b465d4af6",
+    "reviewer": "site-review-fnE2wjtP-P8pYdGFE1R3y5g_DOqSj5o1gEMVdC85KEs",
+    "source_sha256": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e",
+    "target_digest": "cc1ea7d0f472f5eb31fffbf5291947bb0374d9305bf3b82460478cbf25a4c8a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A393867, COMMENTS, second entry, “Conjecture: all terms are odd.” NAME, OFFSET (1,2), and EXAMPLE specify the sequence.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the oddness conjecture in OEIS A393867. TrureTuring’s fixed Lean theorem a393867_odd proves it for every index starting at 1. The fixed construction and uniqueness declarations generating_equation and generating_unique identify the integer series used by that theorem.",
+    "revision": "d199124f67dfc70a66e7e0226c6fc82b465d4af6",
+    "sha256": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e"
+  },
+  "source_digest": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e",
+  "sources": {
+    "README.md": {
+      "sha256": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def a393867Prime (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (n - 1)\n\ndef a393867IsGeneratingSeries (F : PowerSeries ℤ) : Prop :=\n  constantCoeff F = 1 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      coeff n (F ^ a393867Prime n) =\n        (a393867Prime n : ℤ) * coeff (n - 1) (F ^ a393867Prime n)\n\nnoncomputable def a393867Term (F : PowerSeries ℤ) (n : ℕ) : ℤ :=\n  coeff (n - 1) (PowerSeries.derivative (R := ℤ) F * invOfUnit F 1)\n\ndef wishpool_target_prop : Prop :=\n  (∃! F : PowerSeries ℤ, a393867IsGeneratingSeries F) ∧\n    ∀ (F : PowerSeries ℤ), a393867IsGeneratingSeries F →\n      ∀ n : ℕ, 1 ≤ n → Odd (a393867Term F n)\n",
+    "state": "preparing",
+    "target_digest": "cc1ea7d0f472f5eb31fffbf5291947bb0374d9305bf3b82460478cbf25a4c8a7"
+  },
+  "target_id": "proposition"
+}
