@@ -24,6 +24,30 @@
           "value": "数列各项的奇偶性决定了整个对数导数的模 $2$ 约化。该猜想给出的约化级数是 $\\mathbb{F}_2[[x]]$ 中的 $\\sum_{k\\ge 0}x^k=\\frac{1}{1-x}$。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first term the prime is two, the coefficient equation compares degrees one and zero, and the logarithmic-derivative coefficient has degree zero.",
+        "correspondence": {
+          "conclusion": "Every integer term of A393867 is odd. The target additionally requires existence and uniqueness of the generating series described in the assumptions.",
+          "correspondence": "The source’s coefficient of the product with 1 minus p_n x yields the Lean coefficient equality. The source’s x times the logarithmic derivative in the example program fixes the n minus one degree.",
+          "definitions": "The nth prime is one-based. The normalized integer power series is defined by the prime-power coefficient equations. Its logarithmic derivative gives the term at degree n minus one.",
+          "hypotheses": "The generating series has constant coefficient one and obeys the coefficient equation at all positive indices. The term assertion applies to the same positive-index domain.",
+          "reviewer": "site-review-fnE2wjtP-P8pYdGFE1R3y5g_DOqSj5o1gEMVdC85KEs",
+          "scope": "The frozen proposition follows the second A393867 comment. The first A393867 comment and the degree-n formula printed in A393866 have their own source coordinates.",
+          "source_statement": "The second comment of OEIS A393867 reads “Conjecture: all terms are odd.” The offset starts the sequence at one."
+        },
+        "dependencies": "The target uses Mathlib integer power series, formal derivative, the unit inverse and integer oddness. The fixed TrureTuring declarations furnish the separate citation proof.",
+        "domains": "The series and sequence terms have integer coefficients. The Lean natural numbers with lower bound one represent the positive integer indices in the source.",
+        "evidence": {
+          "audit_sha256": "8717f9893853f4cf9d01c0a4cf36723b9ac411a6b0ddce899c1e42e8c9f64608",
+          "owner_pull_request": 1,
+          "proposal_sha256": "715dc4458018a6eb70c8051e4f3e243adfb391a3401cfb159bcb7750664d4ecc"
+        },
+        "nonvacuity": "Existence and uniqueness are a separate conjunct of the target. The witness gives a normalized unit series and the oddness assertion applies to every positive index.",
+        "preparer": "site-publication-d199124f67dfc70a66e7e0226c6fc82b465d4af6",
+        "reviewer": "site-review-fnE2wjtP-P8pYdGFE1R3y5g_DOqSj5o1gEMVdC85KEs",
+        "source_sha256": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e",
+        "target_digest": "cc1ea7d0f472f5eb31fffbf5291947bb0374d9305bf3b82460478cbf25a4c8a7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d199124f67dfc70a66e7e0226c6fc82b465d4af6",
         "sha256": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cc1ea7d0f472f5eb31fffbf5291947bb0374d9305bf3b82460478cbf25a4c8a7"
     }
   }
