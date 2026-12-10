@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100841-2E6A-HannaA393867AllTermsOdd",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $a(n)$ odd for every integer $n\\ge 1$?",
+          "title": "Hanna’s conjecture that every term of OEIS A393867 is odd",
+          "value": "The parity of the sequence determines the reduction of the whole logarithmic derivative. In $\\mathbb{F}_2[[x]]$ the conjectured reduction is $\\sum_{k\\ge 0}x^k=\\frac{1}{1-x}$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，$a(n)$ 都是奇数吗？",
+          "title": "Hanna 的 OEIS A393867 全项奇性猜想",
+          "value": "数列各项的奇偶性决定了整个对数导数的模 $2$ 约化。该猜想给出的约化级数是 $\\mathbb{F}_2[[x]]$ 中的 $\\sum_{k\\ge 0}x^k=\\frac{1}{1-x}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A393867, COMMENTS, second entry, “Conjecture: all terms are odd.” NAME, OFFSET (1,2), and EXAMPLE specify the sequence.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the oddness conjecture in OEIS A393867. TrureTuring’s fixed Lean theorem a393867_odd proves it for every index starting at 1. The fixed construction and uniqueness declarations generating_equation and generating_unique identify the integer series used by that theorem.",
+        "revision": "d199124f67dfc70a66e7e0226c6fc82b465d4af6",
+        "sha256": "6ec43115dd63e9dbf57e7a792b2f30cb1532ccef9994958745b2818c6b8b422e"
+      },
+      "state": "preparing",
+      "target_digest": "cc1ea7d0f472f5eb31fffbf5291947bb0374d9305bf3b82460478cbf25a4c8a7"
+    }
+  }
 }
